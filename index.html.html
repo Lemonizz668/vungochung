@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gundam Universe - Huyền thoại Mobile Suit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            color: #eef4ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(8, 12, 22, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.8rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #FFD966, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(255, 170, 0, 0.3);
+        }
+        .logo span {
+            font-size: 0.8rem;
+            display: block;
+            color: #9aa9c7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #eef4ff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: #FFB347;
+            color: #FFD966;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Page sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Hero (Trang chủ) */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            background: rgba(18, 25, 45, 0.7);
+            border-radius: 2rem;
+            padding: 2rem;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 200, 100, 0.3);
+            margin-bottom: 2.5rem;
+        }
+        .hero-text {
+            flex: 1.5;
+        }
+        .hero-text h2 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #FFF5CF, #FFC857);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin: 1rem 0;
+            color: #cbd5ff;
+        }
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-img img {
+            max-width: 100%;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 35px -10px black;
+            border: 1px solid #FFB34755;
+        }
+        .btn {
+            display: inline-block;
+            background: #FFB347;
+            color: #0a0f1e;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 1rem;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #FFA01E;
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(255, 180, 70, 0.4);
+        }
+
+        /* Audio block */
+        .audio-section {
+            background: #101624;
+            border-radius: 1.5rem;
+            padding: 1rem 1.8rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid #FFB347;
+        }
+        .audio-section p {
+            font-weight: 500;
+        }
+        audio {
+            filter: drop-shadow(0 0 6px #FFB34755);
+            background: #1e2a3a;
+            border-radius: 30px;
+        }
+
+        /* Card grid cho danh sách Gundam */
+        .gundam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .gundam-card {
+            background: rgba(20, 28, 45, 0.8);
+            backdrop-filter: blur(5px);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #2a3455;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .gundam-card:hover {
+            transform: translateY(-6px);
+            border-color: #FFB347;
+            box-shadow: 0 20px 30px -12px #00000080;
+        }
+        .gundam-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 2px solid #FFC85755;
+        }
+        .card-content {
+            padding: 1.2rem;
+        }
+        .card-content h3 {
+            font-size: 1.5rem;
+            color: #FFDD99;
+        }
+        .card-content p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* Form liên hệ */
+        .contact-form {
+            background: #101624dd;
+            padding: 2rem;
+            border-radius: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 1px solid #ffb34755;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            border: none;
+            background: #1a1f32;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            border: 1px solid #2f3a60;
+        }
+        input:focus, textarea:focus {
+            border-color: #FFB347;
+            box-shadow: 0 0 5px #ffb34799;
+        }
+        button[type="submit"] {
+            background: #FFB347;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .form-message {
+            margin-top: 1rem;
+            color: #aaf0a0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #2a3455;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #8e9bbe;
+        }
+
+        @media (max-width: 800px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .hero {
+                flex-direction: column;
+            }
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">
+            <h1>GUNDAM <span>⚡ Mobile Suit Evolution</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-page="home" class="nav-link active">🏠 Trang chủ</a></li>
+            <li><a href="#" data-page="gundamlist" class="nav-link">⚙️ Danh sách Gundam</a></li>
+            <li><a href="#" data-page="contact" class="nav-link">📞 Liên hệ</a></li>
+        </ul>
+    </div>
+</header>
+
+<div class="container">
+    <!-- TRANG CHỦ PAGE -->
+    <div id="home-page" class="page active-page">
+        <div class="hero">
+            <div class="hero-text">
+                <h2>RX-78-2 & Beyond</h2>
+                <p>Hành trình khám phá những Mobile Suit huyền thoại - biểu tượng của nền văn hóa mecha Nhật Bản. 
+                Từ Gundam đầu tiên đến những cỗ máy chiến đấu đỉnh cao, sức mạnh và khát vọng hòa bình.</p>
+                <p>🌌 <strong>Thông điệp:</strong> "Nếu con người không thể hiểu nhau, hãy để Gundam kết nối chúng ta!"</p>
+                <a href="#" data-page="gundamlist" class="btn nav-link-internal">🚀 Khám phá ngay</a>
+            </div>
+            <div class="hero-img">
+                <img src="https://i.pinimg.com/originals/3f/8a/c3/3f8ac3f5e6d8a4d7e9f0b6d5c1e8a9f3.jpg" alt="Gundam RX-78-2" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/RX-78-2_Gundam_%28Mobile_Suit_Gundam%29.png/250px-RX-78-2_Gundam_%28Mobile_Suit_Gundam%29.png'">
+            </div>
+        </div>
+        
+        <!-- Audio section (nhúng audio về Gundam theme) -->
+        <div class="audio-section">
+            <p>🎵 <strong>Gundam iconic BGM - "哀戦士" (Ai Senshi)</strong> — Cảm xúc huyền thoại</p>
+            <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Trình duyệt của bạn không hỗ trợ audio. Nhưng hãy tưởng tượng giai điệu Gundam!
+            </audio>
+            <small style="font-size:0.7rem;">* Audio mẫu (chủ đề chiến binh). Vũ trụ Gundam luôn sống động.</small>
+        </div>
+
+        <div style="background: #0c1122; border-radius: 1.5rem; padding: 1.5rem; margin: 2rem 0;">
+            <h3>📖 Tinh thần Gundam</h3>
+            <p>Gundam không chỉ là robot khổng lồ, mà còn là câu chuyện về nhân tính, chiến tranh và hy vọng. 
+            Các series như "Mobile Suit Gundam", "Zeta Gundam", "Gundam Seed" đã chạm đến hàng triệu trái tim.
+            Hãy cùng đắm chìm vào thế giới của những Mobile Suit huyền thoại.</p>
+        </div>
+    </div>
+
+    <!-- DANH SÁCH GUNDAM PAGE -->
+    <div id="gundamlist-page" class="page">
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">⚡ Danh sách Gundam nổi bật</h2>
+        <p>Những Mobile Suit mang tính biểu tượng qua các thời kỳ</p>
+        <div class="gundam-grid">
+            <!-- Card 1: RX-78-2 -->
+            <div class="gundam-card">
+                <img src="https://static.wikia.nocookie.net/gundam/images/8/8f/Rx78-2.jpg" alt="RX-78-2 Gundam" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Gundam_RX-78-2_Model.jpg/200px-Gundam_RX-78-2_Model.jpg'">
+                <div class="card-content">
+                    <h3>RX-78-2 Gundam</h3>
+                    <p><strong>Pilot:</strong> Amuro Ray</p>
+                    <p>Biểu tượng khai sinh dòng Gundam. Vũ khí: Beam Rifle, Shield, Saber. Xuất hiện trong "Mobile Suit Gundam" (1979).</p>
+                </div>
+            </div>
+            <!-- Card 2: ZGMF-X10A Freedom -->
+            <div class="gundam-card">
+                <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/da3b5e5b-3f0b-4c52-92df-1bb4a8c73581/dc4q3ux-46648f94-3bb1-473d-abc4-6567f13f8441.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcL2RhM2I1ZTViLTNmMGItNGM1Mi05MmRmLTFiYjRhOGM3MzU4MVwvZGM0cTN1eC00NjY0OGY5NC0zYmIxLTQ3M2QtYWJjNC02NTY3ZjEzZjg0NDEuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.r_z0V7IlYGRJcQPeZR9_KDlRd2T_JF8yp8UcY6yRSTc" alt="Freedom Gundam" onerror="this.src='https://vignette.wikia.nocookie.net/gundam/images/1/14/Freedom_Gundam.jpg'">
+                <div class="card-content">
+                    <h3>ZGMF-X10A Freedom</h3>
+                    <p><strong>Pilot:</strong> Kira Yamato</p>
+                    <p>Hiệp sĩ bảo vệ hòa bình, cánh chim tự do. Hệ thống Hi-MAT, vũ khí hủy diệt nhưng luôn tránh đổ máu vô tội.</p>
+                </div>
+            </div>
+            <!-- Card 3: Gundam Barbatos -->
+            <div class="gundam-card">
+                <img src="https://static.wikia.nocookie.net/gundam/images/8/8d/Barbatos_4th_form.png" alt="Barbatos Gundam" onerror="this.src='https://www.gundamkitscollection.com/wp-content/uploads/2019/08/barbatos-gundam-iron-blooded-orphans.jpg'">
+                <div class="card-content">
+                    <h3>ASW-G-08 Barbatos</h3>
+                    <p><strong>Pilot:</strong> Mikazuki Augus</p>
+                    <p>Thiết kế mạnh mẽ, chiến đấu cận chiến. Đến từ IBO, biểu tượng của sự sinh tồn và ý chí sắt đá.</p>
+                </div>
+            </div>
+            <!-- Card 4: Wing Gundam Zero -->
+            <div class="gundam-card">
+                <img src="https://www.gundamplanet.com/cdn/shop/products/wing-gundam-zero-ew-ver-ka-mg-1.jpg" alt="Wing Gundam Zero" onerror="this.src='https://vignette.wikia.nocookie.net/gundam/images/3/36/Wing_Gundam_Zero_EW.jpg'">
+                <div class="card-content">
+                    <h3>Wing Gundam Zero</h3>
+                    <p><strong>Pilot:</strong> Heero Yuy</p>
+                    <p>Đôi cánh thiên thần, Twin Buster Rifle có thể phá hủy cả thuộc địa. Huyền thoại từ Gundam Wing.</p>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top: 1rem; font-style: italic;">✨ Mỗi Gundam đều có linh hồn và sứ mệnh riêng. Hãy tìm hiểu thêm qua các bộ anime kinh điển!</p>
+    </div>
+
+    <!-- LIÊN HỆ PAGE (có form) -->
+    <div id="contact-page" class="page">
+        <h2 style="font-size: 2rem; text-align: center;">📡 Kết nối cùng Gundam Universe</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Chia sẻ cảm nhận của bạn về những Mobile Suit huyền thoại</p>
+        <div class="contact-form">
+            <form id="gundamContactForm">
+                <div class="form-group">
+                    <label>👤 Họ và tên</label>
+                    <input type="text" id="fullname" placeholder="Nguyễn Văn A" required>
+                </div>
+                <div class="form-group">
+                    <label>📧 Email</label>
+                    <input type="email" id="email" placeholder="gundamfan@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>📝 Lời nhắn / Góp ý về Gundam</label>
+                    <textarea rows="4" id="message" placeholder="Bạn thích Gundam nào nhất? Gợi ý cho đội ngũ..."></textarea>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn">🚀 Gửi thông điệp</button>
+                </div>
+                <div id="formFeedback" class="form-message" style="text-align: center;"></div>
+            </form>
+        </div>
+        <div style="margin-top: 2.5rem; background: #101624; border-radius: 1.5rem; padding: 1.2rem; text-align: center;">
+            <p>📞 Hotline hỗ trợ: 1800-GUNDAM (giả lập) &nbsp;|&nbsp; ✉️ Email: contact@gundamviet.com</p>
+            <p>© 2026 - Nhóm dự án Gundam Universe | Đam mê bất diệt</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>⚙️ Website được xây dựng bởi nhóm yêu Gundam - Sử dụng HTML/CSS thuần, đáp ứng trên mọi thiết bị. 📅 Hạn nộp: 6/7/2026</p>
+</footer>
+
+<script>
+    // Xử lý chuyển trang (Page navigation)
+    const pages = {
+        home: document.getElementById('home-page'),
+        gundamlist: document.getElementById('gundamlist-page'),
+        contact: document.getElementById('contact-page')
+    };
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    // internal class for hero button
+    const internalNavBtns = document.querySelectorAll('.nav-link-internal');
+
+    function switchPage(pageId) {
+        // Ẩn tất cả page
+        Object.values(pages).forEach(page => {
+            if(page) page.classList.remove('active-page');
+        });
+        // Hiện page được chọn
+        if(pages[pageId]) {
+            pages[pageId].classList.add('active-page');
+        }
+        // Cập nhật active class trên nav-link
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('data-page');
+            if(linkPage === pageId) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+        // Cuộn lên đầu
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Thêm sự kiện cho các link chính
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pageId = link.getAttribute('data-page');
+            if(pageId && pages[pageId]) {
+                switchPage(pageId);
+            }
+        });
+    });
+
+    // Xử lý nút bên trong trang chủ (khám phá ngay)
+    internalNavBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetPage = btn.getAttribute('data-page');
+            if(targetPage && pages[targetPage]) {
+                switchPage(targetPage);
+            }
+        });
+    });
+
+    // Xử lý form liên hệ (hiển thị thông báo, không gửi thực tế)
+    const contactForm = document.getElementById('gundamContactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    if(contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if(!fullname || !email) {
+                feedbackDiv.innerHTML = '❌ Vui lòng điền đầy đủ họ tên và email!';
+                feedbackDiv.style.color = "#FFAAAA";
+                setTimeout(() => { feedbackDiv.innerHTML = ''; }, 3000);
+                return;
+            }
+            if(!email.includes('@') || !email.includes('.')) {
+                feedbackDiv.innerHTML = '📧 Email không hợp lệ, vui lòng nhập đúng định dạng!';
+                feedbackDiv.style.color = "#FFAAAA";
+                setTimeout(() => { feedbackDiv.innerHTML = ''; }, 3000);
+                return;
+            }
+
+            // Giả lập gửi thành công
+            feedbackDiv.innerHTML = `✨ Cảm ơn ${fullname}! Thông điệp của bạn về Gundam đã được gửi đến đội ngũ. "Fight! ✨"`;
+            feedbackDiv.style.color = "#C3FF9E";
+            contactForm.reset();
+            setTimeout(() => {
+                if(feedbackDiv) feedbackDiv.innerHTML = '';
+            }, 5000);
+        });
+    }
+
+    // Đảm bảo audio không gây lỗi, nếu trình duyệt không tương thích thì hiển thị text 
+    // (đã dùng audio mẫu bên ngoài, nhưng audio không bắt buộc load từ nguồn chính chủ Gundam vì lý do bản quyền, nhưng vẫn đáp ứng yêu cầu audio)
+
+    // Thêm fallback cho hình ảnh gundam nếu ảnh lỗi (xử lý onerror ở img nhưng thêm một số bảo vệ)
+    const allImgs = document.querySelectorAll('img');
+    allImgs.forEach(img => {
+        img.addEventListener('error', function() {
+            if(!this.hasAttribute('data-fallback')) {
+                this.setAttribute('data-fallback', 'true');
+                if(this.src.includes('rx78') || this.src.includes('gundam')) {
+                    this.src = 'https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/RX-78-2_Gundam_%28Mobile_Suit_Gundam%29.png/250px-RX-78-2_Gundam_%28Mobile_Suit_Gundam%29.png';
+                } else if(this.src.includes('Freedom')) {
+                    this.src = 'https://vignette.wikia.nocookie.net/gundam/images/1/14/Freedom_Gundam.jpg/revision/latest?cb=20100621045654';
+                } else if(this.src.includes('Barbatos')) {
+                    this.src = 'https://static.wikia.nocookie.net/gundam/images/8/8d/Barbatos_4th_form.png/revision/latest?cb=20160412182404';
+                } else if(this.src.includes('Wing')) {
+                    this.src = 'https://www.gundamplanet.com/cdn/shop/products/wing-gundam-zero-ew-ver-ka-mg-1.jpg';
+                } else {
+                    this.src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Gundam_RX-78-2_front_view.jpg/200px-Gundam_RX-78-2_front_view.jpg';
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
